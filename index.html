@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SimpleShop — Demo E-Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">SimpleShop</div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search products..." aria-label="Search products" />
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+      </select>
+
+      <button id="cart-btn" class="cart-btn" aria-label="Open cart">
+        🛒 <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="products" class="products-grid" aria-live="polite"></section>
+
+    <div id="empty" class="empty-state">No products match your search.</div>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      <img id="modal-image" alt="product image" />
+      <div class="modal-info">
+        <h2 id="modal-title"></h2>
+        <p id="modal-desc"></p>
+        <p class="price">₹<span id="modal-price"></span></p>
+        <div class="modal-actions">
+          <label>
+            Qty:
+            <input id="modal-qty" type="number" min="1" value="1" />
+          </label>
+          <button id="modal-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+
+    <div class="cart-footer">
+      <div class="cart-total">Total: ₹<span id="cart-total">0</span></div>
+      <button id="checkout-btn" class="btn-primary">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Simple checkout confirmation modal -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-content small">
+      <button id="checkout-close" class="modal-close" aria-label="Close">✕</button>
+      <h2>Order Summary</h2>
+      <div id="order-summary"></div>
+      <button id="place-order" class="btn-primary">Place Order</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
